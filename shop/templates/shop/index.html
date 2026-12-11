@@ -1,23 +1,57 @@
+
 <!DOCTYPE html>
 <html>
 <head>
     <meta name="viewport" content="width=device-width" />
-    <title>Товары</title>
+    <title>Магазин компьютеров</title>
 </head>
 <body>
     <div>
-        <h3>Список</h3>
+        <h3>Магазин компьютеров</h3>
+
+        <h4>Введите промокод</h4>
+
+        <form method="post">
+            {% csrf_token %}
+            <input
+                type="text"
+                name="promo_code"
+                placeholder="Введите промокод"
+                value="{{ promo_code }}"
+            />
+            <input type="submit" value="Применить" />
+        </form>
+
+        {% if error %}
+            <p style="color: red;">{{ error }}</p>
+        {% endif %}
+
+        {% if promo_code %}
+            <p>Активный промокод: {{ promo_code }}</p>
+        {% endif %}
+
+        <h3>Список товаров</h3>
+
         <table>
             <tr>
-                <td><p>Наименование</p></td>
-                <td><p>Цена</p></td>
+                <td>Наименование</td>
+                <td>Цена</td>
                 <td></td>
             </tr>
+
             {% for p in products %}
                 <tr>
-                    <td><p>{{ p.name }}</p></td>
-                    <td><p>{{ p.price }}</p></td>
-                    <td><p><a href="/buy/{{ p.id }}">Купить</a></p></td>
+                    <td>{{ p.name }}</td>
+                    <td>{{ p.price }} руб.</td>
+                    <td>
+                        <a href="{% url 'buy' p.id %}">
+                            Купить
+                        </a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="3">Товары отсутствуют.</td>
                 </tr>
             {% endfor %}
         </table>

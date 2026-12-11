@@ -1,15 +1,53 @@
+- model: shop.promocode
+  pk: 1
+  fields:
+    code: GAYMING
+    active: true
+
+- model: shop.promocode
+  pk: 2
+  fields:
+    code: OFFICE
+    active: true
+
 - model: shop.product
   pk: 1
   fields:
-    name: Стол
-    price: 2000
+    name: Компьютер
+    price: 45000
+    promo_codes: []
+
 - model: shop.product
   pk: 2
   fields:
-    name: Стул
-    price: 1000
+    name: Игровой компьютер
+    price: 120000
+    promo_codes: [1]
+
 - model: shop.product
   pk: 3
   fields:
-    name: Табурет
-    price: 500
+    name: Офисный компьютер
+    price: 65000
+    promo_codes: [2]
+
+- model: shop.product
+  pk: 4
+  fields:
+    name: Игровая видеокарта
+    price: 55000
+    promo_codes: [1]
+
+- model: shop.product
+  pk: 5
+  fields:
+    name: Глазосберегающий монитор
+    price: 18000
+    promo_codes: [2]
+
+- model: shop.product
+  pk: 6
+  fields:
+    name: Эргономичная мышь
+    price: 9000
+    promo_codes: [1, 2]
